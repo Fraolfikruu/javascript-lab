@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Grade calculator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Grade calculator</h1>
+  <p><a href="index.html">Back to all exercises</a></p>
+</header>
+<main>
+  <form id="gradeForm">
+    <label>Student name <input id="student"></label>
+    <label>Mark (0 to 100) <input id="mark" type="number" step="any" inputmode="decimal"></label>
+    <button>Get grade</button>
+  </form>
+  <output class="out" id="gradeOut"></output>
+</main>
+<script>
+// Shortcut for finding an element by its id
+const $ = id => document.getElementById(id);
+
+// Run a function when a form is submitted, without reloading the page
+const onSubmit = (id, fn) => $(id).addEventListener("submit", e => {
+  e.preventDefault();
+  fn();
+});
+
+// Grade calculator
+onSubmit("gradeForm", () => {
+  const name = $("student").value.trim();
+  const text = $("mark").value;
+  const mark = Number(text);
+  let message;
+  if (!name) message = "Please enter a student name.";
+  else if (text === "" || mark < 0 || mark > 100) message = "Mark must be between 0 and 100.";
+  else {
+    const grade = mark >= 90 ? "A" : mark >= 80 ? "B" : mark >= 70 ? "C" : mark >= 60 ? "D" : "F";
+    message = `${name}: ${mark} → ${grade}`;
+  }
+  $("gradeOut").textContent = message;
+});
+</script>
+</body>
+</html>

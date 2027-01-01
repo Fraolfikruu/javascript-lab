@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sum of multiples</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Sum of multiples</h1>
+  <p><a href="index.html">Back to all exercises</a></p>
+</header>
+<main>
+  <p>Sum of the multiples of 3 or 5 below 1000:</p>
+  <output class="out" id="total"></output>
+</main>
+<script>
+// Shortcut for finding an element by its id
+const $ = id => document.getElementById(id);
+
+// Sum of multiples of 3 or 5 below 1000
+let sum = 0;
+for (let i = 1; i < 1000; i++) {
+  if (i % 3 === 0 || i % 5 === 0) sum += i;
+}
+$("total").textContent = sum;
+</script>
+</body>
+</html>

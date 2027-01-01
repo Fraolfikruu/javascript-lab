@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Click counter</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Click counter</h1>
+  <p><a href="index.html">Back to all exercises</a></p>
+</header>
+<main>
+  <button type="button" id="clickBtn">Click me</button>
+  <output id="count">0</output>
+</main>
+<script>
+// Shortcut for finding an element by its id
+const $ = id => document.getElementById(id);
+
+// Click counter: the number grows with each click, up to 72px
+let clicks = 0;
+$("clickBtn").addEventListener("click", () => {
+  clicks++;
+  $("count").textContent = clicks;
+  $("count").style.fontSize = Math.min(16 + clicks * 2, 72) + "px";
+});
+</script>
+</body>
+</html>
